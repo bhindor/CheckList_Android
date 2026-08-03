@@ -15,6 +15,9 @@
         android:theme="@style/Theme.CheckList"
         tools:targetApi="31">
         <activity
+            android:name=".presentation.ui.auth.JoinActivity"
+            android:exported="false" />
+        <activity
             android:name=".presentation.ui.auth.LoginActivity"
             android:exported="true">
             <intent-filter>

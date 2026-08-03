@@ -12,3 +12,15 @@ data class LoginResponse(
     val token: String,
 )
 
+data class RegisterRequest(
+    val username: String,
+    val password: String,
+    val name: String,
+    val affiliation: String,
+    val position: String,
+)
+
+data class RegisterResponse(
+    val message: String,
+)
+
