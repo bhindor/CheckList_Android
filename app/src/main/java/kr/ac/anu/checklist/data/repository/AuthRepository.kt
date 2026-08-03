@@ -8,20 +8,20 @@ import kr.ac.anu.checklist.data.model.auth.RegisterResponse
 import kr.ac.anu.checklist.data.remote.RetrofitClient
 
 class AuthRepository(
-    context: Context,
+    context: Context
 ) {
     private val authApi = RetrofitClient.authApi
     private val tokenDataStore = TokenDataStore(context)
 
     suspend fun login(
         username: String,
-        password: String,
+        password: String
     ) {
         val response = authApi.login(
             LoginRequest(
                 username = username,
-                password = password,
-            ),
+                password = password
+            )
         )
 
         tokenDataStore.saveToken(response.token)
@@ -32,7 +32,7 @@ class AuthRepository(
         password: String,
         name: String,
         affiliation: String,
-        position: String,
+        position: String
     ): RegisterResponse {
         return authApi.register(
             RegisterRequest(
@@ -40,8 +40,8 @@ class AuthRepository(
                 password = password,
                 name = name,
                 affiliation = affiliation,
-                position = position,
-            ),
+                position = position
+            )
         )
     }
 }

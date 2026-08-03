@@ -12,19 +12,19 @@ import java.io.IOException
 import javax.inject.Inject
 
 sealed class JoinState {
-    data object Idle: JoinState()
+    data object Idle : JoinState()
 
-    data object Loading: JoinState()
+    data object Loading : JoinState()
 
-    data object Success: JoinState()
+    data object Success : JoinState()
 
-    data class Fail(val message: String): JoinState()
+    data class Fail(val message: String) : JoinState()
 }
 
 @HiltViewModel
 class JoinViewModel @Inject constructor(
-    private val repository: AuthRepository,
-): ViewModel() {
+    private val repository: AuthRepository
+) : ViewModel() {
     private val _joinState = MutableLiveData<JoinState>()
     val joinState: LiveData<JoinState> = _joinState
 
@@ -33,7 +33,7 @@ class JoinViewModel @Inject constructor(
         pw: String,
         name: String,
         affiliation: String,
-        position: String,
+        position: String
     ) {
         if (
             id.isBlank() ||
@@ -55,7 +55,7 @@ class JoinViewModel @Inject constructor(
                     password = pw,
                     name = name,
                     affiliation = affiliation,
-                    position = position,
+                    position = position
                 )
 
                 _joinState.value = JoinState.Success
@@ -66,7 +66,7 @@ class JoinViewModel @Inject constructor(
                         409 -> "이미 사용 중인 아이디입니다."
                         500 -> "서버 오류가 발생했습니다."
                         else -> "회원가입에 실패했스빈다. (${e.code()}"
-                    },
+                    }
                 )
             } catch (e: IOException) {
                 _joinState.value = JoinState.Fail("서버에 연결할 수 없습니다.")

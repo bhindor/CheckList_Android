@@ -38,7 +38,7 @@ class JoinActivity : AppCompatActivity() {
                 pw = pw,
                 name = name,
                 affiliation = affiliation,
-                position = position,
+                position = position
             )
         }
     }
@@ -60,7 +60,7 @@ class JoinActivity : AppCompatActivity() {
                     Toast.makeText(
                         this,
                         "회원가입이 완료되었습니다.",
-                        Toast.LENGTH_SHORT,
+                        Toast.LENGTH_SHORT
                     ).show()
 
                     finish()
@@ -73,7 +73,7 @@ class JoinActivity : AppCompatActivity() {
                     Toast.makeText(
                         this,
                         state.message,
-                        Toast.LENGTH_SHORT,
+                        Toast.LENGTH_SHORT
                     ).show()
                 }
             }

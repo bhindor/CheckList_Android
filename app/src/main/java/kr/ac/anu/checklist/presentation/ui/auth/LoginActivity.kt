@@ -3,13 +3,9 @@ package kr.ac.anu.checklist.presentation.ui.auth
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import dagger.hilt.android.AndroidEntryPoint
-import kr.ac.anu.checklist.R
 import kr.ac.anu.checklist.databinding.ActivityLoginBinding
 import kr.ac.anu.checklist.presentation.ui.main.MainActivity
 import kr.ac.anu.checklist.presentation.viewmodel.auth.LoginState
@@ -38,7 +34,7 @@ class LoginActivity : AppCompatActivity() {
 
             loginViewModel.login(
                 id = id,
-                pw = pw,
+                pw = pw
             )
         }
 
@@ -46,7 +42,7 @@ class LoginActivity : AppCompatActivity() {
             Toast.makeText(
                 this,
                 "회원가입 화면은 준비 중입니다.",
-                Toast.LENGTH_SHORT,
+                Toast.LENGTH_SHORT
             ).show()
         }
     }
@@ -77,7 +73,7 @@ class LoginActivity : AppCompatActivity() {
                     Toast.makeText(
                         this,
                         state.message,
-                        Toast.LENGTH_SHORT,
+                        Toast.LENGTH_SHORT
                     ).show()
                 }
             }

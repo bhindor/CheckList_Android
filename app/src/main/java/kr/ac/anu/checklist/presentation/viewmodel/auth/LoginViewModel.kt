@@ -19,20 +19,20 @@ sealed class LoginState {
     data object Success : LoginState()
 
     data class Fail(
-        val message: String,
+        val message: String
     ) : LoginState()
 }
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-    private val repository: AuthRepository,
+    private val repository: AuthRepository
 ) : ViewModel() {
     private val _loginState = MutableLiveData<LoginState>(LoginState.Idle)
     val loginState: LiveData<LoginState> = _loginState
 
     fun login(
         id: String,
-        pw: String,
+        pw: String
     ) {
         if (id.isBlank() || pw.isBlank()) {
             _loginState.value = LoginState.Fail("아이디와 비밀번호를 입력해주세요.")
@@ -45,7 +45,7 @@ class LoginViewModel @Inject constructor(
             try {
                 repository.login(
                     username = id,
-                    password = pw,
+                    password = pw
                 )
 
                 _loginState.value = LoginState.Success
@@ -57,7 +57,7 @@ class LoginViewModel @Inject constructor(
                         404 -> "로그인 API 주소를 찾을 수 없습니다."
                         500 -> "서버 오류가 발생했습니다."
                         else -> "로그인에 실패했습니다. (${e.code()})"
-                    },
+                    }
                 )
             } catch (e: IOException) {
                 _loginState.value = LoginState.Fail("서버에 연결할 수 없습니다.")
