@@ -1,27 +1,25 @@
 package kr.ac.anu.checklist.data.repository
 
-import android.content.Context
 import kr.ac.anu.checklist.data.local.TokenDataStore
 import kr.ac.anu.checklist.data.model.auth.LoginRequest
 import kr.ac.anu.checklist.data.model.auth.RegisterRequest
 import kr.ac.anu.checklist.data.model.auth.RegisterResponse
-import kr.ac.anu.checklist.data.remote.RetrofitClient
+import kr.ac.anu.checklist.data.remote.AuthApi
+import javax.inject.Inject
 
-class AuthRepository(
-    context: Context
+class AuthRepository @Inject constructor(
+    private val authApi: AuthApi,
+    private val tokenDataStore: TokenDataStore,
 ) {
-    private val authApi = RetrofitClient.authApi
-    private val tokenDataStore = TokenDataStore(context)
-
     suspend fun login(
         username: String,
-        password: String
+        password: String,
     ) {
         val response = authApi.login(
             LoginRequest(
                 username = username,
-                password = password
-            )
+                password = password,
+            ),
         )
 
         tokenDataStore.saveToken(response.token)
@@ -32,7 +30,7 @@ class AuthRepository(
         password: String,
         name: String,
         affiliation: String,
-        position: String
+        position: String,
     ): RegisterResponse {
         return authApi.register(
             RegisterRequest(
@@ -40,8 +38,8 @@ class AuthRepository(
                 password = password,
                 name = name,
                 affiliation = affiliation,
-                position = position
-            )
+                position = position,
+            ),
         )
     }
 }

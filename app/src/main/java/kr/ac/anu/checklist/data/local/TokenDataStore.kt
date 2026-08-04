@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.first
 private val Context.dataStore by preferencesDataStore(name = "auth")
 
 class TokenDataStore(
-    private val context: Context
+    private val context: Context,
 ) {
     private val tokenKey = stringPreferencesKey("access_token")
 
