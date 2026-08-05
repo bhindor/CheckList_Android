@@ -9,7 +9,6 @@ import dagger.hilt.android.AndroidEntryPoint
 import kr.ac.anu.checklist.R
 import kr.ac.anu.checklist.databinding.FragmentHomeBinding
 import kr.ac.anu.checklist.databinding.ItemCheckBinding
-import kr.ac.anu.checklist.presentation.viewmodel.main.HomeCheckItem
 import kr.ac.anu.checklist.presentation.viewmodel.main.HomeState
 import kr.ac.anu.checklist.presentation.viewmodel.main.HomeViewModel
 
@@ -22,6 +21,17 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     private lateinit var checkItemBindings: List<ItemCheckBinding>
 
+    private val checkTitles = listOf(
+        "안전모 착용",
+        "안전화 착용",
+        "안전조끼 착용",
+        "보호장갑 착용",
+        "보호안경 착용",
+        "건강 상태 이상 없음",
+    )
+
+    private val checkedList = MutableList(6) { false }
+
     override fun onViewCreated(
         view: View,
         savedInstanceState: Bundle?,
@@ -31,8 +41,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         _binding = FragmentHomeBinding.bind(view)
 
         initCheckItemBindings()
+        initDefaultCheckItems()
         observeHomeState()
-        initClickListener()
+        updateHomeUi()
 
         homeViewModel.loadHome()
     }
@@ -48,17 +59,53 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         )
     }
 
+    private fun initDefaultCheckItems() {
+        checkItemBindings.forEachIndexed { index, itemBinding ->
+            itemBinding.tvNumber.text = "${index + 1}"
+            itemBinding.tvTitle.text = checkTitles[index]
+
+            itemBinding.root.setOnClickListener {
+                checkedList[index] = !checkedList[index]
+                updateHomeUi()
+
+                // 서버 itemId가 1~6이라고 가정
+                homeViewModel.toggleCheck(index + 1)
+            }
+        }
+
+        binding.btnAttendance.setOnClickListener {
+            val checkedCount = checkedList.count { it }
+
+            if (checkedCount < checkedList.size) {
+                Toast.makeText(
+                    requireContext(),
+                    "모든 항목을 체크해주세요.",
+                    Toast.LENGTH_SHORT,
+                ).show()
+                return@setOnClickListener
+            }
+
+            Toast.makeText(
+                requireContext(),
+                "오늘의 안전 점검이 완료되었습니다.",
+                Toast.LENGTH_SHORT,
+            ).show()
+        }
+    }
+
     private fun observeHomeState() {
         homeViewModel.homeState.observe(viewLifecycleOwner) { state ->
             when (state) {
-                is HomeState.Loading -> {
-                    binding.btnAttendance.isEnabled = false
-                    binding.btnAttendance.alpha = 0.6f
-                }
+                is HomeState.Loading -> Unit
 
                 is HomeState.Success -> {
-                    updateChecklistUi(state.items)
-                    updateProgressUi(state.items)
+                    state.items.forEachIndexed { index, item ->
+                        if (index < checkedList.size) {
+                            checkedList[index] = item.isChecked
+                        }
+                    }
+
+                    updateHomeUi()
                 }
 
                 is HomeState.Fail -> {
@@ -72,30 +119,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
     }
 
-    private fun updateChecklistUi(items: List<HomeCheckItem>) {
-        checkItemBindings.forEachIndexed { index, itemBinding ->
-            val item = items.getOrNull(index) ?: return@forEachIndexed
-
-            itemBinding.tvNumber.text = "${index + 1}"
-            itemBinding.tvTitle.text = item.title
-
-            itemBinding.ivCheck.setImageResource(
-                if (item.isChecked) {
-                    R.drawable.ic_check2
-                } else {
-                    R.drawable.ic_check1
-                },
-            )
-
-            itemBinding.root.setOnClickListener {
-                homeViewModel.toggleCheck(item.id)
-            }
-        }
-    }
-
-    private fun updateProgressUi(items: List<HomeCheckItem>) {
-        val checkedCount = items.count { it.isChecked }
-        val totalCount = items.size
+    private fun updateHomeUi() {
+        val checkedCount = checkedList.count { it }
+        val totalCount = checkedList.size
 
         binding.tvProgressCount.text = "$checkedCount / $totalCount"
 
@@ -106,23 +132,19 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 "오늘의 점검을\n진행해 주세요!"
             }
 
+        checkItemBindings.forEachIndexed { index, itemBinding ->
+            itemBinding.ivCheck.setImageResource(
+                if (checkedList[index]) {
+                    R.drawable.ic_check2
+                } else {
+                    R.drawable.ic_check1
+                },
+            )
+        }
+
         binding.btnAttendance.isEnabled = checkedCount == totalCount
         binding.btnAttendance.alpha =
-            if (checkedCount == totalCount) {
-                1f
-            } else {
-                0.6f
-            }
-    }
-
-    private fun initClickListener() {
-        binding.btnAttendance.setOnClickListener {
-            Toast.makeText(
-                requireContext(),
-                "출근 처리 API는 이후 연결하면 됩니다.",
-                Toast.LENGTH_SHORT,
-            ).show()
-        }
+            if (checkedCount == totalCount) 1f else 0.6f
     }
 
     override fun onDestroyView() {
