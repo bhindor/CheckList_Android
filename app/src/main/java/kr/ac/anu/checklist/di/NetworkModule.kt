@@ -10,6 +10,7 @@ import kr.ac.anu.checklist.data.local.TokenDataStore
 import kr.ac.anu.checklist.data.remote.AuthApi
 import kr.ac.anu.checklist.data.remote.AuthInterceptor
 import kr.ac.anu.checklist.data.remote.ChecklistApi
+import kr.ac.anu.checklist.data.remote.UserApi
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -75,5 +76,13 @@ object NetworkModule {
         retrofit: Retrofit,
     ): ChecklistApi {
         return retrofit.create(ChecklistApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideUserApi(
+        retrofit: Retrofit,
+    ): UserApi {
+        return retrofit.create(UserApi::class.java)
     }
 }
