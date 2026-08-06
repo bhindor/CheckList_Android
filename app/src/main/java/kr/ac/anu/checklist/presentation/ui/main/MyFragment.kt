@@ -22,7 +22,7 @@ class MyFragment : Fragment(R.layout.fragment_my) {
 
     override fun onViewCreated(
         view: View,
-        savedInstanceState: Bundle?,
+        savedInstanceState: Bundle?
     ) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -39,7 +39,7 @@ class MyFragment : Fragment(R.layout.fragment_my) {
             Toast.makeText(
                 requireContext(),
                 "정보 수정 기능은 준비 중입니다.",
-                Toast.LENGTH_SHORT,
+                Toast.LENGTH_SHORT
             ).show()
         }
 
@@ -47,7 +47,7 @@ class MyFragment : Fragment(R.layout.fragment_my) {
             Toast.makeText(
                 requireContext(),
                 "안전 체크 v1.0.0",
-                Toast.LENGTH_SHORT,
+                Toast.LENGTH_SHORT
             ).show()
         }
 
@@ -83,7 +83,7 @@ class MyFragment : Fragment(R.layout.fragment_my) {
                     Toast.makeText(
                         requireContext(),
                         state.message,
-                        Toast.LENGTH_SHORT,
+                        Toast.LENGTH_SHORT
                     ).show()
                 }
             }

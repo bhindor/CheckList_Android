@@ -6,7 +6,7 @@ import javax.inject.Inject
 
 class UserRepository @Inject constructor(
     private val userApi: UserApi,
-    private val tokenDataStore: TokenDataStore,
+    private val tokenDataStore: TokenDataStore
 ) {
     suspend fun getMyInfo() = userApi.getMyInfo()
 

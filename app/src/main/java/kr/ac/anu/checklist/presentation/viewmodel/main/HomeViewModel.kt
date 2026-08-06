@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
-import kr.ac.anu.checklist.data.repository.ChecklistRepository
+import kr.ac.anu.checklist.data.repository.CheckListRepository
 import retrofit2.HttpException
 import java.io.IOException
 import javax.inject.Inject
@@ -14,7 +14,7 @@ import javax.inject.Inject
 data class HomeCheckItem(
     val id: Int,
     val title: String,
-    val isChecked: Boolean,
+    val isChecked: Boolean
 )
 
 sealed class HomeState {
@@ -23,19 +23,19 @@ sealed class HomeState {
 
     data class Success(
         val items: List<HomeCheckItem>,
-        val isTodaySaved: Boolean,
+        val isTodaySaved: Boolean
     ) : HomeState()
 
     data object SaveSuccess : HomeState()
 
     data class Fail(
-        val message: String,
+        val message: String
     ) : HomeState()
 }
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val repository: ChecklistRepository,
+    private val repository: CheckListRepository
 ) : ViewModel() {
     private val _homeState = MutableLiveData<HomeState>(HomeState.Idle)
     val homeState: LiveData<HomeState> = _homeState
@@ -50,7 +50,7 @@ class HomeViewModel @Inject constructor(
                     HomeCheckItem(
                         id = id,
                         title = "",
-                        isChecked = checkedIds.contains(id),
+                        isChecked = checkedIds.contains(id)
                     )
                 }
 
@@ -60,7 +60,7 @@ class HomeViewModel @Inject constructor(
 
                 _homeState.value = HomeState.Success(
                     items = homeItems,
-                    isTodaySaved = isTodaySaved,
+                    isTodaySaved = isTodaySaved
                 )
             } catch (e: HttpException) {
                 _homeState.value = HomeState.Fail("오늘 점검 상태를 불러오지 못했습니다. (${e.code()})")
@@ -73,7 +73,7 @@ class HomeViewModel @Inject constructor(
     }
 
     fun saveChecklist(
-        checkedList: List<Boolean>,
+        checkedList: List<Boolean>
     ) {
         viewModelScope.launch {
             _homeState.value = HomeState.Loading

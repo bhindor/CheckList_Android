@@ -5,11 +5,11 @@ data class UserMeResponse(
     val username: String,
     val name: String,
     val affiliation: String,
-    val position: String,
+    val position: String
 )
 
 data class UpdateUserRequest(
     val name: String,
     val affiliation: String? = null,
-    val position: String? = null,
+    val position: String? = null
 )

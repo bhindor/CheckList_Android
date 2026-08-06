@@ -23,15 +23,14 @@ interface ChecklistApi {
 
     @POST("checklist/check")
     suspend fun checkItem(
-        @Body request: ChecklistCheckRequest,
+        @Body request: ChecklistCheckRequest
     ): MessageResponse
 
     @HTTP(method = "DELETE", path = "checklist/check", hasBody = true)
     suspend fun uncheckItem(
-        @Body request: ChecklistCheckRequest,
+        @Body request: ChecklistCheckRequest
     ): MessageResponse
 
     @GET("checklist/history")
     suspend fun getHistory(): HistoryResponse
-
 }

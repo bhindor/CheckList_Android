@@ -1,18 +1,18 @@
 package kr.ac.anu.checklist.data.model.checklist
 
 data class TodayChecklistResponse(
-    val checkedItemIds: List<Int>,
+    val checkedItemIds: List<Int>
 )
 
 data class TodayProgressResponse(
     val checkedCount: Int,
-    val totalCount: Int,
+    val totalCount: Int
 )
 
 data class ChecklistCheckRequest(
-    val itemId: Int,
+    val itemId: Int
 )
 
 data class MessageResponse(
-    val message: String,
+    val message: String
 )

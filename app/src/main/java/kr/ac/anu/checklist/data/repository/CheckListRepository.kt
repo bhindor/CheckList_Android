@@ -8,8 +8,8 @@ import kr.ac.anu.checklist.data.model.checklist.TodayProgressResponse
 import kr.ac.anu.checklist.data.remote.ChecklistApi
 import javax.inject.Inject
 
-class ChecklistRepository @Inject constructor(
-    private val checklistApi: ChecklistApi,
+class CheckListRepository @Inject constructor(
+    private val checklistApi: ChecklistApi
 ) {
     suspend fun getChecklistItems(): List<ChecklistItemResponse> {
         return checklistApi.getChecklistItems()
@@ -25,13 +25,13 @@ class ChecklistRepository @Inject constructor(
 
     suspend fun checkItem(itemId: Int) {
         checklistApi.checkItem(
-            ChecklistCheckRequest(itemId = itemId),
+            ChecklistCheckRequest(itemId = itemId)
         )
     }
 
     suspend fun uncheckItem(itemId: Int) {
         checklistApi.uncheckItem(
-            ChecklistCheckRequest(itemId = itemId),
+            ChecklistCheckRequest(itemId = itemId)
         )
     }
 

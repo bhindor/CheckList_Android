@@ -24,7 +24,7 @@ class HistoryFragment : Fragment(R.layout.fragment_history) {
 
     override fun onViewCreated(
         view: View,
-        savedInstanceState: Bundle?,
+        savedInstanceState: Bundle?
     ) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -62,7 +62,7 @@ class HistoryFragment : Fragment(R.layout.fragment_history) {
                     Toast.makeText(
                         requireContext(),
                         state.message,
-                        Toast.LENGTH_SHORT,
+                        Toast.LENGTH_SHORT
                     ).show()
                 }
             }

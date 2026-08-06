@@ -17,17 +17,17 @@ sealed class MainState {
     data object Loading : MainState()
 
     data class Success(
-        val user: UserMeResponse,
+        val user: UserMeResponse
     ) : MainState()
 
     data class Fail(
-        val message: String,
+        val message: String
     ) : MainState()
 }
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
-    private val userRepository: UserRepository,
+    private val userRepository: UserRepository
 ) : ViewModel() {
     private val _mainState = MutableLiveData<MainState>(MainState.Idle)
     val mainState: LiveData<MainState> = _mainState

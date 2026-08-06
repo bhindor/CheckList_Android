@@ -8,11 +8,10 @@ import retrofit2.http.PUT
 
 interface UserApi {
     @GET("user/me")
-    suspend fun getMyInfo() : UserMeResponse
+    suspend fun getMyInfo(): UserMeResponse
 
     @PUT("user/me")
     suspend fun updateMyInfo(
-        @Body request: UpdateUserRequest,
+        @Body request: UpdateUserRequest
     ): UserMeResponse
-
 }

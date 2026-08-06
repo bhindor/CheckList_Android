@@ -10,17 +10,17 @@ import javax.inject.Inject
 
 class AuthRepository @Inject constructor(
     private val authApi: AuthApi,
-    private val tokenDataStore: TokenDataStore,
+    private val tokenDataStore: TokenDataStore
 ) {
     suspend fun login(
         username: String,
-        password: String,
+        password: String
     ) {
         val response = authApi.login(
             LoginRequest(
                 username = username,
-                password = password,
-            ),
+                password = password
+            )
         )
 
         Log.d("LOGIN_CHECK", "raw response = $response")
@@ -44,7 +44,7 @@ class AuthRepository @Inject constructor(
         password: String,
         name: String,
         affiliation: String,
-        position: String,
+        position: String
     ): RegisterResponse {
         return authApi.register(
             RegisterRequest(
@@ -52,8 +52,8 @@ class AuthRepository @Inject constructor(
                 password = password,
                 name = name,
                 affiliation = affiliation,
-                position = position,
-            ),
+                position = position
+            )
         )
     }
 }

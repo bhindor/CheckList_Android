@@ -36,7 +36,7 @@ class MainActivity : AppCompatActivity() {
                 systemBars.left,
                 systemBars.top,
                 systemBars.right,
-                systemBars.bottom,
+                systemBars.bottom
             )
             insets
         }
@@ -71,7 +71,7 @@ class MainActivity : AppCompatActivity() {
                     Toast.makeText(
                         this,
                         state.message,
-                        Toast.LENGTH_SHORT,
+                        Toast.LENGTH_SHORT
                     ).show()
                 }
             }

@@ -20,12 +20,12 @@ class HistoryAdapter :
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
-        viewType: Int,
+        viewType: Int
     ): HistoryViewHolder {
         val binding = ItemHistoryBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,
-            false,
+            false
         )
 
         return HistoryViewHolder(binding)
@@ -33,7 +33,7 @@ class HistoryAdapter :
 
     override fun onBindViewHolder(
         holder: HistoryViewHolder,
-        position: Int,
+        position: Int
     ) {
         holder.bind(items[position])
     }
@@ -41,7 +41,7 @@ class HistoryAdapter :
     override fun getItemCount(): Int = items.size
 
     class HistoryViewHolder(
-        private val binding: ItemHistoryBinding,
+        private val binding: ItemHistoryBinding
     ) : RecyclerView.ViewHolder(binding.root) {
         fun bind(item: HistoryUiModel) {
             val context = binding.root.context

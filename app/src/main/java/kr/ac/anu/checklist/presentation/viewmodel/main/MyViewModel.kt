@@ -17,19 +17,19 @@ sealed class MyState {
     data object Loading : MyState()
 
     data class Success(
-        val user: UserMeResponse,
+        val user: UserMeResponse
     ) : MyState()
 
     data object LogoutSuccess : MyState()
 
     data class Fail(
-        val message: String,
+        val message: String
     ) : MyState()
 }
 
 @HiltViewModel
 class MyViewModel @Inject constructor(
-    private val userRepository: UserRepository,
+    private val userRepository: UserRepository
 ) : ViewModel() {
     private val _myState = MutableLiveData<MyState>(MyState.Idle)
     val myState: LiveData<MyState> = _myState

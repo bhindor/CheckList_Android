@@ -32,7 +32,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         "안전조끼 착용",
         "보호장갑 착용",
         "보호안경 착용",
-        "건강 상태 이상 없음",
+        "건강 상태 이상 없음"
     )
 
     private val checkedList = MutableList(6) { false }
@@ -42,7 +42,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onViewCreated(
         view: View,
-        savedInstanceState: Bundle?,
+        savedInstanceState: Bundle?
     ) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -63,7 +63,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val formatter = DateTimeFormatter.ofPattern("yyyy.MM.dd", Locale.KOREA)
         val todayText = today.format(formatter)
 
-        binding.tvSubTitle.text = "${todayText} 오늘의 점검"
+        binding.tvSubTitle.text = "$todayText 오늘의 점검"
     }
 
     private fun initCheckItemBindings() {
@@ -73,7 +73,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             binding.itemCheck3,
             binding.itemCheck4,
             binding.itemCheck5,
-            binding.itemCheck6,
+            binding.itemCheck6
         )
     }
 
@@ -120,7 +120,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     Toast.makeText(
                         requireContext(),
                         "오늘의 안전 점검이 저장되었습니다.",
-                        Toast.LENGTH_SHORT,
+                        Toast.LENGTH_SHORT
                     ).show()
 
                     updateHomeUi()
@@ -130,7 +130,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     Toast.makeText(
                         requireContext(),
                         state.message,
-                        Toast.LENGTH_SHORT,
+                        Toast.LENGTH_SHORT
                     ).show()
 
                     updateHomeUi()
@@ -166,7 +166,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     R.drawable.ic_check2
                 } else {
                     R.drawable.ic_check1
-                },
+                }
             )
 
             itemBinding.root.isEnabled = true

@@ -9,7 +9,7 @@ data class LoginRequest(
 
 data class LoginResponse(
     @SerializedName("token")
-    val token: String? = null,
+    val token: String? = null
 )
 
 data class RegisterRequest(

@@ -25,7 +25,7 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideTokenDataStore(
-        @ApplicationContext context: Context,
+        @ApplicationContext context: Context
     ): TokenDataStore {
         return TokenDataStore(context)
     }
@@ -42,7 +42,7 @@ object NetworkModule {
     @Singleton
     fun provideOkHttpClient(
         authInterceptor: AuthInterceptor,
-        loggingInterceptor: HttpLoggingInterceptor,
+        loggingInterceptor: HttpLoggingInterceptor
     ): OkHttpClient {
         return OkHttpClient.Builder()
             .addInterceptor(authInterceptor)
@@ -53,7 +53,7 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideRetrofit(
-        okHttpClient: OkHttpClient,
+        okHttpClient: OkHttpClient
     ): Retrofit {
         return Retrofit.Builder()
             .baseUrl(BASE_URL)
@@ -65,7 +65,7 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideAuthApi(
-        retrofit: Retrofit,
+        retrofit: Retrofit
     ): AuthApi {
         return retrofit.create(AuthApi::class.java)
     }
@@ -73,7 +73,7 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideChecklistApi(
-        retrofit: Retrofit,
+        retrofit: Retrofit
     ): ChecklistApi {
         return retrofit.create(ChecklistApi::class.java)
     }
@@ -81,7 +81,7 @@ object NetworkModule {
     @Provides
     @Singleton
     fun provideUserApi(
-        retrofit: Retrofit,
+        retrofit: Retrofit
     ): UserApi {
         return retrofit.create(UserApi::class.java)
     }
