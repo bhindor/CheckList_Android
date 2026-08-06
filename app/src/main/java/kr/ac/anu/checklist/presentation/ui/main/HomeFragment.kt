@@ -48,10 +48,10 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         _binding = FragmentHomeBinding.bind(view)
 
-        setTodayTitle()
         initCheckItemBindings()
         initDefaultCheckItems()
         observeHomeState()
+        setTodayTitle()
         updateHomeUi()
 
         homeViewModel.loadTodayCheckedItems()
@@ -63,7 +63,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val formatter = DateTimeFormatter.ofPattern("yyyy.MM.dd", Locale.KOREA)
         val todayText = today.format(formatter)
 
-        binding.tvSubTitle.text = "${todayText} 오늘의 점검"
+        binding.tvTitle.text = "${todayText} 오늘의 점검"
     }
 
     private fun initCheckItemBindings() {
@@ -83,30 +83,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             itemBinding.tvTitle.text = checkTitles[index]
 
             itemBinding.root.setOnClickListener {
-                if (isTodaySaved) {
-                    Toast.makeText(
-                        requireContext(),
-                        "오늘 점검은 이미 저장되었습니다.",
-                        Toast.LENGTH_SHORT,
-                    ).show()
-                    return@setOnClickListener
-                }
-
                 checkedList[index] = !checkedList[index]
                 updateHomeUi()
             }
         }
 
         binding.btnAttendance.setOnClickListener {
-            if (isTodaySaved) {
-                Toast.makeText(
-                    requireContext(),
-                    "오늘 점검은 이미 저장되었습니다.",
-                    Toast.LENGTH_SHORT,
-                ).show()
-                return@setOnClickListener
-            }
-
             homeViewModel.saveChecklist(checkedList)
         }
     }
@@ -129,7 +111,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     }
 
                     isTodaySaved = state.isTodaySaved
-
                     updateHomeUi()
                 }
 
@@ -166,16 +147,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         binding.tvProgressMessage.text =
             when {
-                isTodaySaved -> {
-                    if (checkedCount == totalCount) {
-                        "오늘 점검이\n완료되었습니다!"
-                    } else {
-                        "오늘 점검이\n저장되었습니다."
-                    }
-                }
-
                 checkedCount == totalCount -> {
                     "모든 항목을\n체크했습니다!"
+                }
+
+                isTodaySaved -> {
+                    "오늘 점검을\n수정할 수 있습니다."
                 }
 
                 else -> {
@@ -192,19 +169,19 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 },
             )
 
-            itemBinding.root.isEnabled = !isTodaySaved
-            itemBinding.root.alpha = if (isTodaySaved) 0.8f else 1f
+            itemBinding.root.isEnabled = true
+            itemBinding.root.alpha = 1f
         }
 
-        if (isTodaySaved) {
-            binding.btnAttendance.text = "점검 저장 완료"
-            binding.btnAttendance.isEnabled = false
-            binding.btnAttendance.alpha = 0.6f
-        } else {
-            binding.btnAttendance.text = "점검 저장하기"
-            binding.btnAttendance.isEnabled = true
-            binding.btnAttendance.alpha = 1f
-        }
+        binding.btnAttendance.text =
+            if (isTodaySaved) {
+                "점검 수정 저장"
+            } else {
+                "점검 저장하기"
+            }
+
+        binding.btnAttendance.isEnabled = true
+        binding.btnAttendance.alpha = 1f
     }
 
     override fun onDestroyView() {

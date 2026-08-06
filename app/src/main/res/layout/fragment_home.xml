@@ -141,7 +141,7 @@
         android:layout_width="0dp"
         android:layout_height="48dp"
         android:layout_marginBottom="28dp"
-        android:background="@drawable/bg_auth_btn"
+        android:background="@drawable/bg_main_btn"
         android:fontFamily="@font/pretendard_semibold"
         android:text="점검 완료 후 출근하기"
         android:textColor="@color/white"

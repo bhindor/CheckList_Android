@@ -20,7 +20,7 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
-    private const val BASE_URL = "http://192.168.0.164:3000/"
+    private const val BASE_URL = "https://wired-antsy-lusty.ngrok-free.dev/"
 
     @Provides
     @Singleton
