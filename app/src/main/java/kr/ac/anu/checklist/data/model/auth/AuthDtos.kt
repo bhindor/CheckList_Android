@@ -8,8 +8,8 @@ data class LoginRequest(
 )
 
 data class LoginResponse(
-    @SerializedName("accessToken")
-    val token: String
+    @SerializedName("token")
+    val token: String? = null
 )
 
 data class RegisterRequest(

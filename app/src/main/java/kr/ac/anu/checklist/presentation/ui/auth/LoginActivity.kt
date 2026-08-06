@@ -39,11 +39,8 @@ class LoginActivity : AppCompatActivity() {
         }
 
         binding.btnJoin.setOnClickListener {
-            Toast.makeText(
-                this,
-                "회원가입 화면은 준비 중입니다.",
-                Toast.LENGTH_SHORT
-            ).show()
+            val intent = Intent(this, JoinActivity::class.java)
+            startActivity(intent)
         }
     }
 

@@ -1,7 +1,7 @@
 package kr.ac.anu.checklist.data.remote
 
+import com.google.gson.JsonObject
 import kr.ac.anu.checklist.data.model.auth.LoginRequest
-import kr.ac.anu.checklist.data.model.auth.LoginResponse
 import kr.ac.anu.checklist.data.model.auth.RegisterRequest
 import kr.ac.anu.checklist.data.model.auth.RegisterResponse
 import retrofit2.http.Body
@@ -11,7 +11,7 @@ interface AuthApi {
     @POST("auth/login")
     suspend fun login(
         @Body request: LoginRequest
-    ): LoginResponse
+    ): JsonObject
 
     @POST("auth/register")
     suspend fun register(
