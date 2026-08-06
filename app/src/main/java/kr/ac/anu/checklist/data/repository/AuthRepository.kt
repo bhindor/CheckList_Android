@@ -1,5 +1,6 @@
 package kr.ac.anu.checklist.data.repository
 
+import android.util.Log
 import kr.ac.anu.checklist.data.local.TokenDataStore
 import kr.ac.anu.checklist.data.model.auth.LoginRequest
 import kr.ac.anu.checklist.data.model.auth.RegisterRequest
@@ -22,7 +23,20 @@ class AuthRepository @Inject constructor(
             ),
         )
 
-        tokenDataStore.saveToken(response.token)
+        Log.d("LOGIN_CHECK", "raw response = $response")
+
+        val token = response.get("token")?.asString
+
+        Log.d("LOGIN_CHECK", "response token = $token")
+
+        if (token.isNullOrBlank()) {
+            throw IllegalStateException("로그인 응답에 토큰이 없습니다.")
+        }
+
+        tokenDataStore.saveToken(token)
+
+        val savedToken = tokenDataStore.getToken()
+        Log.d("LOGIN_CHECK", "saved token = $savedToken")
     }
 
     suspend fun register(

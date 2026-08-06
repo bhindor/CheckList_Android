@@ -7,7 +7,20 @@
 
     <fragment
         android:id="@+id/homeFragment"
-        android:name="kr.ac.anu.checklist.presentation.ui.main.home.HomeFragment"
+        android:name="kr.ac.anu.checklist.presentation.ui.main.HomeFragment"
+        android:label="Home"
         tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="kr.ac.anu.checklist.presentation.ui.main.HistoryFragment"
+        android:label="History"
+        tools:layout="@layout/fragment_history" />
+
+    <fragment
+        android:id="@+id/myFragment"
+        android:name="kr.ac.anu.checklist.presentation.ui.main.MyFragment"
+        android:label="My"
+        tools:layout="@layout/fragment_my" />"
 
 </navigation>

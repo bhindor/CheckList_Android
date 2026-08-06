@@ -1,8 +1,10 @@
 package kr.ac.anu.checklist.presentation.ui.main
 
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import dagger.hilt.android.AndroidEntryPoint
@@ -11,6 +13,9 @@ import kr.ac.anu.checklist.databinding.FragmentHomeBinding
 import kr.ac.anu.checklist.databinding.ItemCheckBinding
 import kr.ac.anu.checklist.presentation.viewmodel.main.HomeState
 import kr.ac.anu.checklist.presentation.viewmodel.main.HomeViewModel
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 @AndroidEntryPoint
 class HomeFragment : Fragment(R.layout.fragment_home) {
@@ -32,6 +37,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     private val checkedList = MutableList(6) { false }
 
+    private var isTodaySaved = false
+
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onViewCreated(
         view: View,
         savedInstanceState: Bundle?,
@@ -40,12 +48,22 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         _binding = FragmentHomeBinding.bind(view)
 
+        setTodayTitle()
         initCheckItemBindings()
         initDefaultCheckItems()
         observeHomeState()
         updateHomeUi()
 
-        homeViewModel.loadHome()
+        homeViewModel.loadTodayCheckedItems()
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun setTodayTitle() {
+        val today = LocalDate.now()
+        val formatter = DateTimeFormatter.ofPattern("yyyy.MM.dd", Locale.KOREA)
+        val todayText = today.format(formatter)
+
+        binding.tvSubTitle.text = "${todayText} 오늘의 점검"
     }
 
     private fun initCheckItemBindings() {
@@ -65,38 +83,43 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             itemBinding.tvTitle.text = checkTitles[index]
 
             itemBinding.root.setOnClickListener {
+                if (isTodaySaved) {
+                    Toast.makeText(
+                        requireContext(),
+                        "오늘 점검은 이미 저장되었습니다.",
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                    return@setOnClickListener
+                }
+
                 checkedList[index] = !checkedList[index]
                 updateHomeUi()
-
-                // 서버 itemId가 1~6이라고 가정
-                homeViewModel.toggleCheck(index + 1)
             }
         }
 
         binding.btnAttendance.setOnClickListener {
-            val checkedCount = checkedList.count { it }
-
-            if (checkedCount < checkedList.size) {
+            if (isTodaySaved) {
                 Toast.makeText(
                     requireContext(),
-                    "모든 항목을 체크해주세요.",
+                    "오늘 점검은 이미 저장되었습니다.",
                     Toast.LENGTH_SHORT,
                 ).show()
                 return@setOnClickListener
             }
 
-            Toast.makeText(
-                requireContext(),
-                "오늘의 안전 점검이 완료되었습니다.",
-                Toast.LENGTH_SHORT,
-            ).show()
+            homeViewModel.saveChecklist(checkedList)
         }
     }
 
     private fun observeHomeState() {
         homeViewModel.homeState.observe(viewLifecycleOwner) { state ->
             when (state) {
-                is HomeState.Loading -> Unit
+                is HomeState.Idle -> Unit
+
+                is HomeState.Loading -> {
+                    binding.btnAttendance.isEnabled = false
+                    binding.btnAttendance.alpha = 0.6f
+                }
 
                 is HomeState.Success -> {
                     state.items.forEachIndexed { index, item ->
@@ -104,6 +127,20 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                             checkedList[index] = item.isChecked
                         }
                     }
+
+                    isTodaySaved = state.isTodaySaved
+
+                    updateHomeUi()
+                }
+
+                is HomeState.SaveSuccess -> {
+                    isTodaySaved = true
+
+                    Toast.makeText(
+                        requireContext(),
+                        "오늘의 안전 점검이 저장되었습니다.",
+                        Toast.LENGTH_SHORT,
+                    ).show()
 
                     updateHomeUi()
                 }
@@ -114,6 +151,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                         state.message,
                         Toast.LENGTH_SHORT,
                     ).show()
+
+                    updateHomeUi()
                 }
             }
         }
@@ -126,10 +165,22 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         binding.tvProgressCount.text = "$checkedCount / $totalCount"
 
         binding.tvProgressMessage.text =
-            if (checkedCount == totalCount) {
-                "모든 항목을\n완료했습니다!"
-            } else {
-                "오늘의 점검을\n진행해 주세요!"
+            when {
+                isTodaySaved -> {
+                    if (checkedCount == totalCount) {
+                        "오늘 점검이\n완료되었습니다!"
+                    } else {
+                        "오늘 점검이\n저장되었습니다."
+                    }
+                }
+
+                checkedCount == totalCount -> {
+                    "모든 항목을\n체크했습니다!"
+                }
+
+                else -> {
+                    "오늘의 점검을\n진행해 주세요!"
+                }
             }
 
         checkItemBindings.forEachIndexed { index, itemBinding ->
@@ -140,11 +191,20 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     R.drawable.ic_check1
                 },
             )
+
+            itemBinding.root.isEnabled = !isTodaySaved
+            itemBinding.root.alpha = if (isTodaySaved) 0.8f else 1f
         }
 
-        binding.btnAttendance.isEnabled = checkedCount == totalCount
-        binding.btnAttendance.alpha =
-            if (checkedCount == totalCount) 1f else 0.6f
+        if (isTodaySaved) {
+            binding.btnAttendance.text = "점검 저장 완료"
+            binding.btnAttendance.isEnabled = false
+            binding.btnAttendance.alpha = 0.6f
+        } else {
+            binding.btnAttendance.text = "점검 저장하기"
+            binding.btnAttendance.isEnabled = true
+            binding.btnAttendance.alpha = 1f
+        }
     }
 
     override fun onDestroyView() {

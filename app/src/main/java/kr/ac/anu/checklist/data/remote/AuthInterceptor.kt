@@ -1,5 +1,6 @@
 package kr.ac.anu.checklist.data.remote
 
+import android.util.Log
 import kotlinx.coroutines.runBlocking
 import kr.ac.anu.checklist.data.local.TokenDataStore
 import okhttp3.Interceptor
@@ -16,6 +17,9 @@ class AuthInterceptor @Inject constructor(
 
         val originalRequest = chain.request()
 
+        Log.d("TOKEN_CHECK", "url = ${originalRequest.url}")
+        Log.d("TOKEN_CHECK", "token = $token")
+
         val newRequest = if (token.isNullOrBlank()) {
             originalRequest
         } else {
@@ -23,6 +27,9 @@ class AuthInterceptor @Inject constructor(
                 .addHeader("Authorization", "Bearer $token")
                 .build()
         }
+
+        Log.d("TOKEN_CHECK", "Authorization = ${newRequest.header("Authorization")}")
+
         return chain.proceed(newRequest)
     }
 }
