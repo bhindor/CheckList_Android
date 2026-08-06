@@ -63,7 +63,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val formatter = DateTimeFormatter.ofPattern("yyyy.MM.dd", Locale.KOREA)
         val todayText = today.format(formatter)
 
-        binding.tvTitle.text = "${todayText} 오늘의 점검"
+        binding.tvSubTitle.text = "${todayText} 오늘의 점검"
     }
 
     private fun initCheckItemBindings() {
