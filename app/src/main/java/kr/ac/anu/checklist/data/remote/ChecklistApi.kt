@@ -2,6 +2,7 @@ package kr.ac.anu.checklist.data.remote
 
 import kr.ac.anu.checklist.data.model.checklist.ChecklistCheckRequest
 import kr.ac.anu.checklist.data.model.checklist.ChecklistItemResponse
+import kr.ac.anu.checklist.data.model.checklist.HistoryResponse
 import kr.ac.anu.checklist.data.model.checklist.MessageResponse
 import kr.ac.anu.checklist.data.model.checklist.TodayChecklistResponse
 import kr.ac.anu.checklist.data.model.checklist.TodayProgressResponse
@@ -29,5 +30,8 @@ interface ChecklistApi {
     suspend fun uncheckItem(
         @Body request: ChecklistCheckRequest,
     ): MessageResponse
+
+    @GET("checklist/history")
+    suspend fun getHistory(): HistoryResponse
 
 }

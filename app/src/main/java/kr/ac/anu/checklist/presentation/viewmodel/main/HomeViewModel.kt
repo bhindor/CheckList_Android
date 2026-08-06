@@ -6,7 +6,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
-import kr.ac.anu.checklist.data.model.checklist.ChecklistItemResponse
 import kr.ac.anu.checklist.data.repository.ChecklistRepository
 import retrofit2.HttpException
 import java.io.IOException

@@ -2,6 +2,7 @@ package kr.ac.anu.checklist.data.repository
 
 import kr.ac.anu.checklist.data.model.checklist.ChecklistCheckRequest
 import kr.ac.anu.checklist.data.model.checklist.ChecklistItemResponse
+import kr.ac.anu.checklist.data.model.checklist.HistoryResponse
 import kr.ac.anu.checklist.data.model.checklist.TodayChecklistResponse
 import kr.ac.anu.checklist.data.model.checklist.TodayProgressResponse
 import kr.ac.anu.checklist.data.remote.ChecklistApi
@@ -32,5 +33,9 @@ class ChecklistRepository @Inject constructor(
         checklistApi.uncheckItem(
             ChecklistCheckRequest(itemId = itemId),
         )
+    }
+
+    suspend fun getHistory(): HistoryResponse {
+        return checklistApi.getHistory()
     }
 }

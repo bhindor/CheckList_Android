@@ -1,4 +1,4 @@
-package kr.ac.anu.checklist.presentation.ui.main.home
+package kr.ac.anu.checklist.presentation.ui.main
 
 import android.os.Bundle
 import android.view.View
